@@ -61,19 +61,19 @@ It is the superclass of all Janus plugins, it implements core features and funct
 since the most important part of Janus application are plugins so most of the interaction with the Janus server happens through JanusPlugin methods
 Now let's look at some important methods and properties of JanusPlugin which are quite extensively used in a `JanusClient` application.
 
-#### [send](https://flutterjanus.github.io/flutter_janus_client/doc/api/janus_client/JanusPlugin/send.html)({dynamic data, [RTCSessionDescription](https://pub.dev/documentation/webrtc_interface/1.0.8/webrtc_interface/RTCSessionDescription-class.html)? jsep}) → [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)
+* [send](https://flutterjanus.github.io/flutter_janus_client/doc/api/janus_client/JanusPlugin/send.html)({dynamic data, [RTCSessionDescription](https://pub.dev/documentation/webrtc_interface/1.0.8/webrtc_interface/RTCSessionDescription-class.html)? jsep}) → [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)
 This method is crucial for communicating with Janus Server's APIs it takes in data and optionally jsep for negotiating with webrtc peers
 
-#### [sendData](https://flutterjanus.github.io/flutter_janus_client/doc/api/janus_client/JanusPlugin/sendData.html)([String](https://api.flutter.dev/flutter/dart-core/String-class.html) message) → [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)<void>
+* [sendData](https://flutterjanus.github.io/flutter_janus_client/doc/api/janus_client/JanusPlugin/sendData.html)([String](https://api.flutter.dev/flutter/dart-core/String-class.html) message) → [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)<void>
 Send a text message on the existing text room using a data channel with the same label as specified during the initDataChannel() method call.
 
-#### [initializeMediaDevices](https://flutterjanus.github.io/flutter_janus_client/doc/api/janus_client/JanusPlugin/initializeMediaDevices.html)({[bool](https://api.flutter.dev/flutter/dart-core/bool-class.html)? useDisplayMediaDevices = false, [Map](https://api.flutter.dev/flutter/dart-core/Map-class.html)<[String](https://api.flutter.dev/flutter/dart-core/String-class.html), dynamic>? mediaConstraints}) → [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)<[MediaStream](https://pub.dev/documentation/webrtc_interface/1.0.8/webrtc_interface/MediaStream-class.html)?>
+* [initializeMediaDevices](https://flutterjanus.github.io/flutter_janus_client/doc/api/janus_client/JanusPlugin/initializeMediaDevices.html)({[bool](https://api.flutter.dev/flutter/dart-core/bool-class.html)? useDisplayMediaDevices = false, [Map](https://api.flutter.dev/flutter/dart-core/Map-class.html)<[String](https://api.flutter.dev/flutter/dart-core/String-class.html), dynamic>? mediaConstraints}) → [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)<[MediaStream](https://pub.dev/documentation/webrtc_interface/1.0.8/webrtc_interface/MediaStream-class.html)?>
 the method that generates MediaStream from your device camera that will be automatically added to the peer connection instance internally used by the Janus client.
 
-#### [initDataChannel](https://flutterjanus.github.io/flutter_janus_client/doc/api/janus_client/JanusPlugin/initDataChannel.html)({[RTCDataChannelInit](https://pub.dev/documentation/webrtc_interface/1.0.8/webrtc_interface/RTCDataChannelInit-class.html)? rtcDataChannelInit}) → [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)<void>
+* [initDataChannel](https://flutterjanus.github.io/flutter_janus_client/doc/api/janus_client/JanusPlugin/initDataChannel.html)({[RTCDataChannelInit](https://pub.dev/documentation/webrtc_interface/1.0.8/webrtc_interface/RTCDataChannelInit-class.html)? rtcDataChannelInit}) → [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)<void>
 this method Initializes the data channel on the handle's internal peer connection object. It is mainly used for Janus TextRoom but can be used for other plugins with data channel support
 
-#### [handleRemoteJsep](https://flutterjanus.github.io/flutter_janus_client/doc/api/janus_client/JanusPlugin/handleRemoteJsep.html)([RTCSessionDescription](https://pub.dev/documentation/webrtc_interface/1.0.8/webrtc_interface/RTCSessionDescription-class.html)? data) → [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)<void>
+* [handleRemoteJsep](https://flutterjanus.github.io/flutter_janus_client/doc/api/janus_client/JanusPlugin/handleRemoteJsep.html)([RTCSessionDescription](https://pub.dev/documentation/webrtc_interface/1.0.8/webrtc_interface/RTCSessionDescription-class.html)? data) → [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)<void>
 It allows you to set Remote Description on internal peer connection, Received from janus server.
  
 
